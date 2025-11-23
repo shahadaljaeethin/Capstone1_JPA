@@ -16,7 +16,6 @@ public class Merchant {
 @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @NotEmpty(message = "fill merchant name")
     @Size(min=4,message="merchant's name minimum length is 4")
     @Column(columnDefinition = "varchar(25) not null")
     private String name;

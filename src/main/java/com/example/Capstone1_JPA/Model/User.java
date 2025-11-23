@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @NoArgsConstructor
-
+@Table(name = "Userss")
 @Data
 @AllArgsConstructor
 public class User {
@@ -26,7 +26,7 @@ public class User {
     @Column(columnDefinition = "varchar(40) not null unique")
     private String email;
     @Pattern(regexp = "^(admin|customer)$")
-    @Column(columnDefinition = "varchar(8) check(role='admin' or role='customer') not null")
+    @Column(columnDefinition = "varchar(8)  not null") //check(role='admin' or role='customer')
     private String role;
     @Positive(message = "balance amount must be in positive number")
     @Column(columnDefinition = "decimal not null")

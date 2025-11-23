@@ -4,6 +4,7 @@ package com.example.Capstone1_JPA.Controller;
 import com.example.Capstone1_JPA.Api.ApiResponse;
 import com.example.Capstone1_JPA.Model.Merchant;
 import com.example.Capstone1_JPA.Service.MerchantService;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -51,20 +52,20 @@ public class MerchantController {
     }
 
 
-    @PutMapping("/market/{pdID}")
-    public ResponseEntity<?> marketing(@PathVariable Integer pdID){
-        if(merchantService.marketing(pdID))
+    @PutMapping("/market/{pdID}/{mID}")
+    public ResponseEntity<?> marketing(@PathVariable Integer pdID, @PathVariable Integer mID){
+        if(merchantService.marketing(pdID,mID))
             return ResponseEntity.status(200).body(new ApiResponse("product ID#"+pdID+" got marketed"));
         return ResponseEntity.status(400).body(new ApiResponse("there is no product with ID#"+pdID));
 
     }
 
-//    @PutMapping("/add-stock/{productID}/{merchantID}/{amount}")
-//    public ResponseEntity<?> addStock(
-//            @PathVariable String productID,@PathVariable String merchantID,@PathVariable int amount){
-//            if (!merchantService.addStockToMerchant(productID, merchantID, amount))
-//            return ResponseEntity.status(400).body(new ApiResponse("product or merchant not found"));
-//        return ResponseEntity.status(200).body(new ApiResponse("Stock increased successfully"));
-//    }
+    @PutMapping("/add-stock/{productID}/{merchantID}/{amount}")
+    public ResponseEntity<?> addStock(
+            @PathVariable Integer productID,@PathVariable Integer merchantID,@PathVariable int amount){
+            if (!merchantService.addStockToMerchant(productID, merchantID, amount))
+            return ResponseEntity.status(400).body(new ApiResponse("product or merchant not found"));
+        return ResponseEntity.status(200).body(new ApiResponse("Stock increased successfully"));
+    }
 
 }

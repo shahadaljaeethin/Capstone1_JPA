@@ -18,9 +18,9 @@ public class MerchantStock {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @NotEmpty(message = "fill product id of this Merchant-Stock")
+    @NotNull(message = "fill product id of this Merchant-Stock")
     private Integer productID;
-    @NotEmpty(message = "fill merchant id of this Merchant-Stock")
+    @NotNull(message = "fill merchant id of this Merchant-Stock")
     private Integer merchantID;
     @Min(value = 10,message = "stock minimum is 10")
     @Column(columnDefinition = "int not null")

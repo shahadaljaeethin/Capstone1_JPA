@@ -23,6 +23,6 @@ public class Product {
     @Positive(message = "Price must be a positive number")
     @Column(columnDefinition = "decimal not null")
     private Double price;
-    @NotEmpty(message = "Enter the category id")
+    @NotNull(message = "Enter the category id")
     private Integer categoryID;
 }

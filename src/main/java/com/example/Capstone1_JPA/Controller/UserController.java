@@ -59,13 +59,13 @@ public class UserController {
         return ResponseEntity.status(400).body(new ApiResponse(message));
     }
 
-    @PostMapping("/sharing product/{prodID}")
+    @PutMapping("/sharing product/{prodID}")
     public ResponseEntity<?> sharingProduct(@PathVariable Integer prodID,@RequestBody ArrayList<Integer> IDs){
         String message = userService.sharingProduct(IDs,prodID);
         if(message.equals("product is owned by the group successfully :)")) return ResponseEntity.status(200).body(new ApiResponse(message));
         return ResponseEntity.status(400).body(new ApiResponse(message));
     }
-    @GetMapping("/luck wheel/{id}")
+    @PutMapping("/luck wheel/{id}")
     public ResponseEntity<?> luckWheel(@PathVariable Integer id){
         double result = userService.luckWheel(id);
         if(result==-1) return ResponseEntity.status(400).body(new ApiResponse("user not found"));

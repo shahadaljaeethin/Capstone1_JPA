@@ -46,18 +46,24 @@ public class MerchantService {
 //============================================================
 
 
-    public boolean marketing(Integer prodID){
+    public boolean marketing(Integer prodID,Integer mID){
+        Merchant m=merchRepo.getById(mID);
+        if(m==null) return false;
+
         Product product = productRepository.getById(prodID);
         if(product==null) return false;
         //-
 
-        Product replace = product;
+        Product replace = new Product();
+        replace.setCategoryID(product.getCategoryID());
+        replace.setPrice(product.getPrice());
+        replace.setName(product.getName());
         productRepository.delete(product);
         productRepository.save(replace);
               return true;
     }
 
-    public boolean addStockToMerchant(String productID, String merchantID, int amount){
+    public boolean addStockToMerchant(Integer productID, Integer merchantID, int amount){
 
         List<MerchantStock> merchantStocks = merchantStockRepository.findAll();
         for (MerchantStock ms : merchantStocks) {

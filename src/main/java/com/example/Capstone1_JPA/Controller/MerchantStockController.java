@@ -22,7 +22,7 @@ public class MerchantStockController {
 
         if(stockService.addMerchantStock(s))
         return ResponseEntity.status(200).body(new ApiResponse("Merchant stock added"));
-        return ResponseEntity.status(400).body(new ApiResponse("Merchant not found"));
+        return ResponseEntity.status(400).body(new ApiResponse("Product or Merchant not found"));
     }
 
     @GetMapping("/get")
