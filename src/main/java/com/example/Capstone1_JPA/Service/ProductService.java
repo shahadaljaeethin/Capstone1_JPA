@@ -1,34 +1,53 @@
 package com.example.Capstone1_JPA.Service;
 
 import com.example.Capstone1_JPA.Model.Category;
+import com.example.Capstone1_JPA.Model.Merchant;
 import com.example.Capstone1_JPA.Model.Product;
+import com.example.Capstone1_JPA.Repository.CategoryRepository;
+import com.example.Capstone1_JPA.Repository.MerchantRepository;
+import com.example.Capstone1_JPA.Repository.ProductRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
+
 @Service
+@RequiredArgsConstructor
 public class ProductService {
-    ArrayList<Product> products = new ArrayList<>();
-    //-
-//    public void addProduct(Product p){
-//       products.add(0,p);}
-//    public ArrayList<Product> getAll(){return products;}
-//    public boolean updateProduct(String id, Product p){
-//        if(findIndex(id)==-1) return false;
-//        products.set(findIndex(id),p);
-//        return true;
-//    }
-//    public boolean removeProduct(String id){
-//        if(findIndex(id)==-1) return false;
-//        products.remove(findIndex(id));
-//        return true;
-//    }
-//
-//
-//    //----------------------------
-//    public int findIndex(String id){
-//        for(int i=0;i<products.size();i++)if(products.get(i).getId().equals(id)) return i;
-//        return -1;
-//    }
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoriesRepo;
+
+
+
+    public boolean addProduct(Product p){
+        Category category = categoriesRepo.getById(p.getCategoryID());
+        if(category==null) return false;
+
+    productRepository.save(p);
+    return true;
+       }
+
+
+    public List<Product> getAll(){return productRepository.findAll();}
+    public boolean updateProduct(Integer id, Product p){
+        Product pr = productRepository.getById(id);
+        if(pr==null) return false;
+        pr.setName(p.getName());
+        pr.setPrice(p.getPrice());
+        pr.setCategoryID(p.getCategoryID());
+        productRepository.save(pr);
+        return true;
+    }
+    public boolean removeProduct(Integer id){
+    Product pr = productRepository.getById(id);
+        if(pr==null) return false;
+
+        productRepository.delete(pr);
+        return true;
+    }
+
+
 
 
 

@@ -14,37 +14,38 @@ import org.springframework.web.bind.annotation.*;
 public class MerchantStockController {
 
     private final MerchantStockService stockService;
-//
-//    @PostMapping("/add")
-//    public ResponseEntity<?> add(@RequestBody @Valid MerchantStock s, Errors errors){
-//        if(errors.hasErrors())
-//            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-//
-//        stockService.addMerchantStock(s);
-//        return ResponseEntity.status(200).body(new ApiResponse("Merchant stock added"));
-//    }
-//
-//    @GetMapping("/get")
-//    public ResponseEntity<?> getAll(){
-//        return ResponseEntity.status(200).body(stockService.getAll());
-//    }
-//
-//    @PutMapping("/update/{id}")
-//    public ResponseEntity<?> update(@PathVariable String id, @RequestBody @Valid MerchantStock s, Errors errors){
-//        if(errors.hasErrors())
-//            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
-//
-//        if(!stockService.updateMerchantStock(id, s))
-//            return ResponseEntity.status(400).body(new ApiResponse("Stock not found"));
-//
-//        return ResponseEntity.status(200).body(new ApiResponse("Updated"));
-//    }
-//
-//    @DeleteMapping("/delete/{id}")
-//    public ResponseEntity<?> delete(@PathVariable String id){
-//        if(!stockService.removeMerchantStock(id))
-//            return ResponseEntity.status(400).body(new ApiResponse("Stock not found"));
-//
-//        return ResponseEntity.status(200).body(new ApiResponse("Deleted"));
-//    }
+
+    @PostMapping("/add")
+    public ResponseEntity<?> add(@RequestBody @Valid MerchantStock s, Errors errors){
+        if(errors.hasErrors())
+            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
+
+        if(stockService.addMerchantStock(s))
+        return ResponseEntity.status(200).body(new ApiResponse("Merchant stock added"));
+        return ResponseEntity.status(400).body(new ApiResponse("Merchant not found"));
+    }
+
+    @GetMapping("/get")
+    public ResponseEntity<?> getAll(){
+        return ResponseEntity.status(200).body(stockService.getAll());
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody @Valid MerchantStock s, Errors errors){
+        if(errors.hasErrors())
+            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
+
+        if(!stockService.updateMerchantStock(id, s))
+            return ResponseEntity.status(400).body(new ApiResponse("Stock not found"));
+
+        return ResponseEntity.status(200).body(new ApiResponse("Updated"));
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable Integer id){
+        if(!stockService.removeMerchantStock(id))
+            return ResponseEntity.status(400).body(new ApiResponse("Stock not found"));
+
+        return ResponseEntity.status(200).body(new ApiResponse("Deleted"));
+    }
 }

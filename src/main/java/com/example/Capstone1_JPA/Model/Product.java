@@ -24,5 +24,5 @@ public class Product {
     @Column(columnDefinition = "decimal not null")
     private Double price;
     @NotEmpty(message = "Enter the category id")
-    private String categoryID;
+    private Integer categoryID;
 }

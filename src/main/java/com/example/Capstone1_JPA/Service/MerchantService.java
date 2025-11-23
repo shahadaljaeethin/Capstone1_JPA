@@ -4,6 +4,7 @@ import com.example.Capstone1_JPA.Model.Merchant;
 import com.example.Capstone1_JPA.Model.MerchantStock;
 import com.example.Capstone1_JPA.Model.Product;
 import com.example.Capstone1_JPA.Repository.MerchantRepository;
+import com.example.Capstone1_JPA.Repository.MerchantStockRepository;
 import com.example.Capstone1_JPA.Repository.ProductRepository;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class MerchantService {
     private final MerchantStockService stockService;
     private final MerchantRepository merchRepo;
     private final ProductRepository productRepository;
+    private final MerchantStockRepository merchantStockRepository;
     //
     //
     public void addMerchant(Merchant m){
@@ -55,14 +57,16 @@ public class MerchantService {
               return true;
     }
 
-//    public boolean addStockToMerchant(String productID, String merchantID, int amount) {
-//
-//        for (MerchantStock ms : stockService.merchantStocks) {
-//            if (ms.getProductID().equals(productID) && ms.getMerchantID().equals(merchantID)) {
-//                ms.setStock(ms.getStock() + amount);
-//                return true;
-//            }}
-//        return false;
-//    }
+    public boolean addStockToMerchant(String productID, String merchantID, int amount){
+
+        List<MerchantStock> merchantStocks = merchantStockRepository.findAll();
+        for (MerchantStock ms : merchantStocks) {
+            if (ms.getProductID().equals(productID) && ms.getMerchantID().equals(merchantID)) {
+                ms.setStock(ms.getStock() + amount);
+                merchantStockRepository.save(ms);
+                return true;
+            }}
+        return false;
+    }
 
 }
